@@ -10,10 +10,7 @@ At the end of this exercise you have a skill of your own that loads for a matchi
 
 In [exercise 04b](04b-check-the-context.md), you wrote down up to 3 skill candidates from the `context-gatherer`. Pick one, and cut it down to one change in one file, such as one method of one service. A skill that small runs in about 5 minutes, and its **Verification** table checks the same way as a big one's.
 
-No pick? Take the default skill: a skill that migrates one `BehaviorSubject` service to signals.
-
-<details>
-  <summary>Default skill: the start</summary>
+No pick? Take the default skill: a skill that migrates one `BehaviorSubject` service to signals. It starts like this:
 
 ```markdown
 <!-- bs-to-signals/SKILL.md -->
@@ -30,8 +27,6 @@ description: >-
 ```
 
 Keep the run to one method of the service.
-
-</details>
 
 Then write the skill description that you give the agent in step 2. The agent knows the code, but not what you want from the skill, so the description says 3 things:
 
@@ -98,8 +93,7 @@ Read the repository first, and name only paths and commands you checked. Fill in
 
 Answer the agent's questions, if it asks any. It can ask which part of the code to target, such as which subject to migrate. Answer it: the skill can ask again at run time.
 
-<details>
-  <summary>What each part of the template is for</summary>
+Each part of the template has a job:
 
 - **description:** what the skill does, the words people use to ask for it, and what it isn't for. The agent routes on this.
 - **Intent and Required outcome:** the why, and a state you can observe when the skill is done.
@@ -109,8 +103,6 @@ Answer the agent's questions, if it asks any. It can ask which part of the code 
 - **Completion:** a checklist an observer can tick.
 
 The `context-gatherer` in `.agents/skills/context-gatherer/SKILL.md` is a filled example of the same template.
-
-</details>
 
 The agent can save the skill next to `context-gatherer` in `.agents/skills/`, with a link in `.claude/skills/` for Claude Code. Either layout works, as long as Claude Code finds the skill under `.claude/skills/`.
 
@@ -125,24 +117,19 @@ The draft holds what the agent could find in the repository. Your review keeps t
 3. For each line in **Constraints** and **Steps**, ask: would the agent do this without the file? If yes, delete the line.
 4. Replace the 2 placeholder trap lines with traps in your own words: a wrong move that looks right in this project, why it looks right, and what to do instead. The agent can't read your traps from the code.
 
-<details>
-  <summary>A line to cut and a line to keep, for the default skill</summary>
+For the default skill, cut a line such as this one, because the agent reads a file before it edits it anyway:
 
 ```md
 <!-- bs-to-signals/SKILL.md -->
 2. Read the service file before you change it.
 ```
 
-Cut it: the agent reads a file before it edits it anyway.
+Keep a line such as this one, because without it the agent picks a subject and starts:
 
 ```md
 <!-- bs-to-signals/SKILL.md -->
 1. Find the target. List the services in `libs/core/src/lib/api/` that hold a `BehaviorSubject`. Pick one subject in one service, then list every file that reads its observable. Ask the person to confirm the subject before you change anything.
 ```
-
-Keep it: without the line, the agent picks a subject and starts.
-
-</details>
 
 New to Angular? You don't have to find the traps yourself. The blocks below hold traps for 3 likely candidates. Pick the block for yours, choose 2 traps that fit your skill, and write them in your own words. Each trap names the wrong move, why it looks right, and what to do instead.
 
@@ -186,14 +173,11 @@ Check that no placeholder is left. Replace `SKILL_PATH` with the path the agent 
 grep -nE "[A-Z]{3,}_[A-Z_]{3,}" SKILL_PATH
 ```
 
-<details>
-  <summary>Windows (PowerShell): the same search</summary>
+On Windows, in PowerShell:
 
 ```powershell
 Select-String -CaseSensitive -Pattern "[A-Z]{3,}_[A-Z_]{3,}" SKILL_PATH
 ```
-
-</details>
 
 > [!TIP]
 > The agent reads a skill when the session starts, and doesn't see later edits. After each edit to `SKILL.md`, start a fresh session.

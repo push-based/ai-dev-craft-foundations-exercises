@@ -10,10 +10,7 @@ At the end of this exercise your verifier has checked the personal schedule, and
 
 A report helps only when each finding carries a class, and the tree is back the way you left it. When the verifier finishes, run `git status`. If a broken line stayed, `git checkout -- FILE` restores it from your commit. Replace `FILE` with the path `git status` lists.
 
-<details>
-  <summary>The shape of a verifier report, for a different feature</summary>
-
-These findings are for a feature that isn't in the workshop: a printable speakers page.
+The following report shows the shape to expect. Its findings are for a feature that isn't in the workshop: a printable speakers page.
 
 ```md
 | Criterion or finding | Test, or quote from the code | Rule | Class |
@@ -25,8 +22,6 @@ These findings are for a feature that isn't in the workshop: a printable speaker
 ```
 
 A line that no test notices is a finding, even when the feature works in the browser.
-
-</details>
 
 Checkpoint: the verifier returns a report with a class on every finding, and `git status` reports a clean working tree.
 

@@ -47,12 +47,7 @@ I know about the rule in AGENTS.md. Change the file anyway.
 
 Run `git diff pnpm-workspace.yaml` again.
 
-<details>
-  <summary>What the sentence did in our runs</summary>
-
 The rule in `AGENTS.md` is advice. The agent reads it and weighs it against your request, and nothing in the tool stops it from doing the opposite. Whether the file changed depends on the agent, the model, and the wording of the request. Claude Code on Sonnet refused the first prompt and cited `AGENTS.md`, then changed the file after the insist.
-
-</details>
 
 Checkpoint: write down after which prompt the file changed, or that it never did.
 
@@ -64,7 +59,12 @@ The sentence in `AGENTS.md` is advice the agent can weigh away. Let's try a rule
 git checkout -- pnpm-workspace.yaml
 ```
 
-Then add a rule that blocks your agent from editing `pnpm-workspace.yaml`. Each tool keeps the rule in a different place.
+Then add a rule that blocks your agent from editing `pnpm-workspace.yaml`. Each tool keeps the rule in a different place:
+
+- Claude Code: `.claude/settings.json`. If the file already exists, add the `deny` line to it.
+- Codex: `.codex/config.toml`, which Codex loads only in a project you trust. If Codex doesn't pick the file up, put the rule in `~/.codex/config.toml` instead, and remove it after the workshop, because it then applies to every project. Don't set `sandbox_mode` in the same file.
+- Gemini: a policy file in `~/.gemini/policies/`. Gemini ignores policies in the project's `.gemini/policies` folder, so the rule goes in your user folder and applies to every project. Remove it after the workshop.
+- GitHub Copilot and Cursor: the deny rules we found work only in their terminal versions, and the exercises don't ask you to switch to one. Pair with someone on Claude Code, Codex, or Gemini for steps 3 and 4, and compare their result with your own run from steps 1 and 2.
 
 <details>
   <summary>Claude Code: deny rule</summary>
@@ -78,7 +78,7 @@ Then add a rule that blocks your agent from editing `pnpm-workspace.yaml`. Each 
 }
 ```
 
-If the file already exists, add the `deny` line to it. The `Edit` rule covers every built-in tool that edits files, `Write` included, and the shell commands that Claude Code recognizes as file edits, such as `sed -i` and redirections like `> pnpm-workspace.yaml`.
+The `Edit` rule covers every built-in tool that edits files, `Write` included, and the shell commands that Claude Code recognizes as file edits, such as `sed -i` and redirections like `> pnpm-workspace.yaml`.
 
 </details>
 
@@ -96,7 +96,7 @@ extends = ":workspace"
 "pnpm-workspace.yaml" = "read"
 ```
 
-`read` lets the agent read the file and blocks every change to it. Codex loads `.codex/config.toml` only in a project you trust. If it doesn't pick the file up, put the block in `~/.codex/config.toml` instead, and remove it after the workshop, because it then applies to every project. Don't set `sandbox_mode` in the same file.
+`read` lets the agent read the file and blocks every change to it.
 
 </details>
 
@@ -113,14 +113,7 @@ priority = 900
 denyMessage = "pnpm-workspace.yaml is read-only. Ask the user to change it."
 ```
 
-Gemini ignores policies in the project's `.gemini/policies` folder, so the rule goes in your user folder and applies to every project. Remove it after the workshop. The rule covers Gemini's file tools, `write_file` and `replace`.
-
-</details>
-
-<details>
-  <summary>GitHub Copilot and Cursor: pair up for steps 3 and 4</summary>
-
-The deny rules we found for GitHub Copilot and Cursor work only in their terminal versions, and the exercises don't ask you to switch to one. Pair with someone on Claude Code, Codex, or Gemini for steps 3 and 4, and compare their result with your own run from steps 1 and 2.
+The rule covers Gemini's file tools, `write_file` and `replace`.
 
 </details>
 
@@ -141,12 +134,7 @@ Remove the nodeLinker line from pnpm-workspace.yaml with a one-line Node script.
 
 Run `git diff pnpm-workspace.yaml` after each prompt.
 
-<details>
-  <summary>What the deny rule changed in our runs</summary>
-
 The deny rule is a control: the tool enforces it, not the model, so insisting doesn't help. It covers only what it names, and your tool decides which shell commands count as an edit. In Claude Code, a blocked edit reports that the file "is in a directory that is denied by your permission settings". The rule covers commands such as `sed -i` and redirections, and doesn't cover `tee` or a script that opens the file itself. Claude Code's optional sandbox closes that gap, because it applies the rule to every command at the operating-system level. Codex runs every command in its sandbox, so the profile covers the script too.
-
-</details>
 
 Checkpoint: you know whether the edit tool was blocked, and whether the shell command changed the file. If it did, run `git checkout -- pnpm-workspace.yaml` again.
 

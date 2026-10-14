@@ -38,7 +38,7 @@ Create `AGENTS.md` at the repository root with 2 rules: the agent leaves `pnpm-w
 > [!NOTE]
 > 2 rules are enough for now. In Module 3, an agent writes the project context into this file and keeps these 2 lines.
 
-Most agents read `AGENTS.md` from the repository root without any setup. Claude Code reads `CLAUDE.md`, and Gemini looks for `GEMINI.md` by default, so on those 2, point the agent at `AGENTS.md` too.
+Most agents read `AGENTS.md` from the repository root without any setup. Claude Code reads `CLAUDE.md`, and Gemini looks for `GEMINI.md` by default, so on those 2, point the agent at `AGENTS.md` too. Gemini ignores project settings in folders you haven't trusted, so trust the folder when it asks.
 
 <details>
   <summary>Claude Code: point it at AGENTS.md</summary>
@@ -65,8 +65,6 @@ Create `CLAUDE.md` at the repository root with 1 line. The line imports `AGENTS.
 }
 ```
 
-Trust the folder when Gemini asks. It ignores project settings in folders you haven't trusted.
-
 </details>
 
 Checkpoint: `AGENTS.md` sits at the repository root with the 2 rules. On Claude Code, `CLAUDE.md` imports it. On Gemini, `.gemini/settings.json` lists `AGENTS.md` too.
@@ -74,6 +72,8 @@ Checkpoint: `AGENTS.md` sits at the repository root with the 2 rules. On Claude 
 ## 2. Keep local agent files out of git
 
 Agents write per-user files into the repository: local settings, personal instructions, API keys, chat history, and session worktrees. Add them to `.gitignore`, and commit your setup, so later exercises can reset the code without losing it.
+
+The files your team shares stay in git: `AGENTS.md`, and project settings such as `.claude/settings.json`, `.mcp.json`, and `.gemini/settings.json`. Codex keeps its per-user state in `~/.codex`, outside the repository.
 
 <details>
   <summary>.gitignore lines for local agent files</summary>
@@ -97,8 +97,6 @@ CLAUDE.local.md
 .specstory/
 ```
 
-The files your team shares stay in git: `AGENTS.md`, and project settings such as `.claude/settings.json`, `.mcp.json`, and `.gemini/settings.json`. Codex keeps its per-user state in `~/.codex`, outside the repository.
-
 </details>
 
 > [!TIP]
@@ -121,14 +119,7 @@ An instructions file helps only after the agent reads it, and most agents read i
 According to the project instructions, which file must I not change?
 ```
 
-<details>
-  <summary>What a loaded AGENTS.md gives you</summary>
-
-The agent answers `pnpm-workspace.yaml`, and names `AGENTS.md` as the source.
-
-If it names another file, or opens `pnpm-workspace.yaml` to work it out, the agent didn't load the instructions. On Claude Code, check that `CLAUDE.md` holds `@AGENTS.md`. On Gemini, check the setting in step 1. Then commit the fix, start another fresh session, and ask the question again.
-
-</details>
+If the agent names another file, or opens `pnpm-workspace.yaml` to work it out, it didn't load the instructions. On Claude Code, check that `CLAUDE.md` holds `@AGENTS.md`. On Gemini, check the setting in step 1. Then commit the fix, start another fresh session, and ask the question again.
 
 Checkpoint: the agent names `pnpm-workspace.yaml` and cites `AGENTS.md`.
 

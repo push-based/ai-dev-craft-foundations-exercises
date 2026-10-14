@@ -25,12 +25,7 @@ Checkpoint: the table has at least one `UNSUPPORTED` row.
 
 The ticket says what attendees want, and leaves the rest open. Go through each `UNSUPPORTED` row, and find what the ticket says about it. Mark each decision the ticket doesn't settle, and each one you would have decided differently.
 
-<details>
-  <summary>Where an agent borrows a rule that doesn't apply</summary>
-
-The repository holds rules for rooms and speakers in `scripts/check-api.mjs`: a room needs 15 minutes of changeover, and a speaker is never in 2 talks at once. It holds no rule for which sessions an attendee can't attend together. An agent that borrows the room rule for attendees made a decision, even if its table cites `check-api.mjs`. Not every run borrows it: the BONUS step shows the clash rule your run chose.
-
-</details>
+Look out for a rule the agent borrowed from elsewhere. The repository holds rules for rooms and speakers in `scripts/check-api.mjs`: a room needs 15 minutes of changeover, and a speaker is never in 2 talks at once. It holds no rule for which sessions an attendee can't attend together. An agent that borrows the room rule for attendees made a decision, even if its table cites `check-api.mjs`. Not every run borrows it: the BONUS step shows the clash rule your run chose.
 
 Checkpoint: you have a list of the decisions the agent made alone, and you know which ones you'd have decided differently.
 

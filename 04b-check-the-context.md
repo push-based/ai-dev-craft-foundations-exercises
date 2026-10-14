@@ -25,10 +25,7 @@ It lists the root `AGENTS.md`, `docs/architecture.md`, and a nested `AGENTS.md` 
 > [!TIP]
 > The skill leaves source code alone. If `git status --short` lists a source file, run `git restore FILE`, replacing `FILE` with its path, and tell your trainer.
 
-<details>
-  <summary>The sections of a good root AGENTS.md</summary>
-
-Your agent can name or order the sections differently:
+A good root `AGENTS.md` has the following sections. Your agent can name or order them differently:
 
 ```md
 <!-- AGENTS.md -->
@@ -61,8 +58,6 @@ A rule is a short sentence that a reviewer can check against the code. The **Not
 
 The pointer in **Where to read more** matters, because some tools load only the `AGENTS.md` files on the path from the project root down to the folder you work in. The pointer sends them to the nested file.
 
-</details>
-
 Checkpoint: the context files exist, the 2 original rules sit at the top of `AGENTS.md`, each nested file has its pointer line, every rule traces to your answers, and no source file changed.
 
 ## 2. Test the context
@@ -73,14 +68,9 @@ A file helps only if the next session uses it. Start a **fresh** session in the 
 I'm adding a field to the submit form. Which design-system component renders it, and which rules apply?
 ```
 
-<details>
-  <summary>What an answer from the context files looks like</summary>
-
-The answer rests on the context file that holds the design-system rules: a nested `AGENTS.md` that the root file points to, or the root file itself. In the transcript, the agent reads that file, or quotes a rule that you can find in it.
+An answer from the context files rests on the context file that holds the design-system rules: a nested `AGENTS.md` that the root file points to, or the root file itself. In the transcript, the agent reads that file, or quotes a rule that you can find in it.
 
 If the agent answers from the component code alone, and the rules sit in a nested file, the pointer in the root `AGENTS.md` didn't send it there. Check that the line gives the path and says when to read the file, then start another fresh session.
-
-</details>
 
 Checkpoint: the agent's answer cites the context file that holds the design-system rules, and the rules it names are in that file.
 

@@ -7,7 +7,7 @@ In this exercise we write down what the agent can't guess from the code: which p
 At the end of this exercise the `context-gatherer` has written the context files from your answers to its questions.
 
 > [!NOTE]
-> The steps cover Claude Code, Codex, and Gemini. The shell commands are for bash and zsh. Where PowerShell needs something different, a collapsed **Windows (PowerShell)** block follows.
+> The steps cover Claude Code, Codex, and Gemini. The shell commands are for bash and zsh. Where PowerShell needs something different, a PowerShell block follows.
 
 ## 0. Check the starting point
 
@@ -15,17 +15,12 @@ The skill writes into the root `AGENTS.md`, so let's start from a clean tree. Yo
 
 The `context-gatherer` skill ships with the repository in `.agents/skills/context-gatherer/`. For Claude Code, `.claude/skills/context-gatherer` links to it.
 
-<details>
-  <summary>Windows (PowerShell): replace the link with a junction</summary>
-
-If `.claude/skills/context-gatherer` is a plain file instead of a link, replace it with a junction:
+On Windows, `.claude/skills/context-gatherer` can be a plain file instead of a link. If it is, replace it with a junction in PowerShell:
 
 ```powershell
 Remove-Item .claude/skills/context-gatherer
 New-Item -ItemType Junction -Path .claude/skills/context-gatherer -Target (Resolve-Path .agents/skills/context-gatherer)
 ```
-
-</details>
 
 Checkpoint: `git status` reports a clean working tree, and `AGENTS.md` holds the 2 rules from Module 1.
 
@@ -36,7 +31,12 @@ Without a project list, the agent guesses the workspace layout from folder names
 > [!WARNING]
 > Keep `--no-minimal` in the command. Without it, the server starts with only the `nx_docs` tool, and the project list stays hidden.
 
-Add 2 servers to your agent's MCP configuration: `nx`, which runs `npx nx mcp --no-minimal`, and `chrome-devtools`, which runs `npx -y chrome-devtools-mcp@latest`. In an agent this exercise doesn't cover, add the same servers in its MCP settings.
+Add 2 servers to your agent's MCP configuration: `nx`, which runs `npx nx mcp --no-minimal`, and `chrome-devtools`, which runs `npx -y chrome-devtools-mcp@latest`. Each agent keeps the configuration in a different file:
+
+- Claude Code: `.mcp.json` at the repository root, so the servers work for this project only. Approve both servers when Claude Code asks.
+- Codex: `~/.codex/config.toml`. Codex keeps MCP servers in your user configuration, so the servers apply to every project.
+- Gemini: `.gemini/settings.json`. Keep the `context` block from exercise 00b, and add `mcpServers` next to it.
+- Any other agent: its MCP settings.
 
 > [!NOTE]
 > The Chrome DevTools server needs Google Chrome installed. It starts Chrome with a profile of its own, so your signed-in sessions stay out of the agent's reach.
@@ -60,8 +60,6 @@ Add 2 servers to your agent's MCP configuration: `nx`, which runs `npx nx mcp --
 }
 ```
 
-The file sits at the repository root, so the servers work for this project only. Approve both servers when Claude Code asks.
-
 </details>
 
 <details>
@@ -77,8 +75,6 @@ args = ["nx", "mcp", "--no-minimal"]
 command = "npx"
 args = ["-y", "chrome-devtools-mcp@latest"]
 ```
-
-Codex keeps MCP servers in your user configuration, so the servers apply to every project.
 
 </details>
 
@@ -104,8 +100,6 @@ Codex keeps MCP servers in your user configuration, so the servers apply to ever
 }
 ```
 
-Keep the `context` block from exercise 00b, and add `mcpServers` next to it.
-
 </details>
 
 Then start a fresh session in the repository root, and ask:
@@ -114,16 +108,11 @@ Then start a fresh session in the repository root, and ask:
 Which tools does the nx MCP server give you?
 ```
 
-<details>
-  <summary>What a connected Nx server lists</summary>
-
-The agent names 7 tools: `nx_docs`, `nx_available_plugins`, `nx_workspace`, `nx_workspace_path`, `nx_project_details`, `nx_generators`, and `nx_generator_schema`.
+A connected server gives the agent 7 tools: `nx_docs`, `nx_available_plugins`, `nx_workspace`, `nx_workspace_path`, `nx_project_details`, `nx_generators`, and `nx_generator_schema`.
 
 With only `nx_docs`, the server runs without `--no-minimal`. Add it to the server's `args`, and start a fresh session.
 
 `nx_workspace` returns the projects and their dependencies. `nx_project_details` fails with the server version that `npx nx mcp` downloads as of October 2026, so the skill doesn't use it.
-
-</details>
 
 Keep `pnpm start` running from exercise 00a, and check the browser in the same session:
 
@@ -145,16 +134,13 @@ Run the context-gatherer.
 
 While it surveys the code, the skill runs read-only shell commands, such as `grep` and `cat`. Approve them. Wait for the first set of questions, and keep your answers for step 3.
 
-<details>
-  <summary>How each tool shows the skill loading</summary>
+The table shows how each tool marks the skill loading:
 
 | Tool | In the transcript |
 | --- | --- |
 | Claude Code | `Skill(context-gatherer)` |
 | Gemini | `activate_skill` |
 | Codex | The agent reads `SKILL.md` |
-
-</details>
 
 Checkpoint: the transcript shows the skill loading and a call to `nx_workspace`. The agent asks numbered questions, and no file has changed yet.
 
@@ -172,18 +158,13 @@ Every rule the skill writes comes from your answers. Answer each question from t
 > [!WARNING]
 > The agent can ask about a pattern the target state doesn't cover. Answer "not decided". The agent leaves that rule out and names it in its summary, and it can list the pattern under a **Not decided** heading in the file. If it writes a rule for it anyway, tell it to drop the rule.
 
-<details>
-  <summary>The shape of one answer</summary>
-
-One line per pattern: the pattern, standard or legacy, and what new code does. If the target state said that every route sets a page title, the answer would read:
+Write one line per pattern: the pattern, standard or legacy, and what new code does. If the target state said that every route sets a page title, the answer would read:
 
 ```text
 5. Page titles: every route in app.routes.ts sets a `title`. Standard. New routes set one too.
 ```
 
 The target state doesn't cover page titles, so if the agent asks about them, you answer "not decided".
-
-</details>
 
 Checkpoint: the agent asked about services, forms, the design system, and the product rules, and you answered "not decided" to every other pattern it asked about. It ends with a list of the rules it wrote, each next to your answer, and no rule you didn't give it.
 

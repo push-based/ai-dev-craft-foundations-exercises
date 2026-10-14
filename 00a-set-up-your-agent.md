@@ -7,7 +7,7 @@ In this exercise we start the practice app, open it in the AI agent you already 
 At the end of this exercise your agent works in the practice repository on a mid-tier model, next to the app serving at `http://localhost:4200`.
 
 > [!NOTE]
-> The shell commands are for bash and zsh. Where PowerShell needs something different, a collapsed **Windows (PowerShell)** block follows.
+> The shell commands are for bash and zsh. Where PowerShell needs something different, a PowerShell block follows the bash one.
 
 ## 0. Create your branch
 
@@ -38,14 +38,11 @@ brew install pnpm
 curl -fsSL https://get.pnpm.io/install.sh | sh -
 ```
 
-<details>
-  <summary>Windows (PowerShell): install pnpm</summary>
+On Windows, in PowerShell:
 
 ```powershell
 iwr https://get.pnpm.io/install.ps1 -useb | iex
 ```
-
-</details>
 
 > [!TIP]
 > If you already have Node.js and npm, `npm install -g pnpm` works on every system.
@@ -87,10 +84,7 @@ Checkpoint: the agent names `apps`, `libs` among the folders.
 
 We run every exercise today on a mid-tier model with the default effort level. A bigger model or a higher effort level spends more tokens per answer.
 
-Pick the mid-tier model in your agent's model picker, and leave the effort or reasoning level at its default.
-
-<details>
-  <summary>The mid-tier model in each agent</summary>
+Pick the mid-tier model in your agent's model picker, and leave the effort or reasoning level at its default. The table names the mid-tier model in each agent:
 
 | Agent          | Mid-tier model                                  |
 | -------------- | ----------------------------------------------- |
@@ -99,8 +93,6 @@ Pick the mid-tier model in your agent's model picker, and leave the effort or re
 | Gemini         | A Flash model                                   |
 | GitHub Copilot | The default model                               |
 | Cursor         | One of the models in this table, such as Sonnet |
-
-</details>
 
 Checkpoint: your agent shows a mid-tier model as the active model.
 

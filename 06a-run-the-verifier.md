@@ -121,14 +121,11 @@ Check that no placeholder is left. Replace `AGENT_PATH` with the path the agent 
 grep -nE "[A-Z]{3,}_[A-Z_]{3,}" AGENT_PATH
 ```
 
-<details>
-  <summary>Windows (PowerShell): the same search</summary>
+On Windows, in PowerShell:
 
 ```powershell
 Select-String -CaseSensitive -Pattern "[A-Z]{3,}_[A-Z_]{3,}" AGENT_PATH
 ```
-
-</details>
 
 Then start a fresh session, and ask: "Which sub-agents can you delegate to?"
 

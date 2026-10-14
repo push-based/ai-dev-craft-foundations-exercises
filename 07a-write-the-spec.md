@@ -63,10 +63,7 @@ Correct the files in the session until they pass all 6.
 > [!TIP]
 > Watch the open questions in `design.md`. Answer them yourself, as in exercise 03a, or move the case to **Out of scope** in `spec.md`. A question left open turns into a decision the agent makes alone in a later task.
 
-<details>
-  <summary>The shape of a reviewed task list, for a different feature</summary>
-
-This list is for a feature that isn't in the workshop: a printable speakers page. It shows the level of detail to look for.
+The following reviewed task list is for a feature that isn't in the workshop: a printable speakers page. It shows the level of detail to look for.
 
 ```md
 <!-- specs/tasks.md -->
@@ -75,8 +72,6 @@ This list is for a feature that isn't in the workshop: a printable speakers page
 - [ ] 2. Hide the navigation and the avatars in print. Covers AC 2 and AC 3.
       Check: the browser's print preview shows names and companies only.
 ```
-
-</details>
 
 Checkpoint: you made at least one correction, or you can name why the design needed none.
 

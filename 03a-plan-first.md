@@ -21,12 +21,7 @@ In plan mode, the agent reads and plans before it edits anything. That gives you
 
 Start a fresh session, and switch it to your agent's plan mode in its mode picker. Claude Code, Codex, Gemini, GitHub Copilot, and Cursor each have one. In any other agent, the prompt in step 2 asks the agent to stop before code, and you hold the gate yourself.
 
-<details>
-  <summary>How plan mode holds the gate in each agent</summary>
-
 Claude Code and Gemini block edits while you plan. In Codex, GitHub Copilot, and Cursor, plan mode is mostly an instruction, so you hold the gate. Codex keeps the plan in the conversation, and the other agents save it outside the repository. The plan is for this session, so leave it where your agent keeps it.
-
-</details>
 
 Checkpoint: your agent shows that plan mode is on.
 
@@ -58,16 +53,11 @@ Checkpoint: the agent asks you its first question, or shows you a plan.
 
 The agent asks its questions before it writes the plan, or lists them as open questions in it. The ticket doesn't answer most of them, so you answer as the developer on the team, in the same session: decide, and give your reason in one sentence. If the questions sit in the plan, ask the agent to update the plan with your answers.
 
-<details>
-  <summary>The shape of one answer, for a different feature</summary>
-
-One line per question: the number, your decision, and its reason. For the speakers list sorted by name, the answer would read:
+Write one line per question: the number, your decision, and its reason. For a feature that isn't in the workshop, the speakers list sorted by name, an answer would read:
 
 ```text
 2. Speakers with the same last name: sort them by first name, A to Z, so the order stays the same on every reload.
 ```
-
-</details>
 
 > [!TIP]
 > Some questions are the product owner's call, such as which sessions appear in the schedule. Write those down, and tell the agent to keep the case out of scope.
@@ -85,10 +75,7 @@ The agent asked about what it noticed, and it decided the rest on its own. Those
 
 Correct the plan in the session until it passes all 4.
 
-<details>
-  <summary>The shape of a reviewed plan, for a different feature</summary>
-
-This plan is for a feature that isn't in the workshop: sorting the speakers list by name. It shows the level of detail to look for.
+The following reviewed plan is for a feature that isn't in the workshop: sorting the speakers list by name. It shows the level of detail to look for.
 
 ```md
 ## Goal
@@ -107,8 +94,6 @@ The speakers list sorts by last name, A to Z, with a toggle for Z to A.
 ## Assumptions
 - The last name is the last word of `name`. The data has no separate last-name field.
 ```
-
-</details>
 
 Checkpoint: each path exists, the acceptance check runs and fails, each claim about the build holds, and every decision traces to the ticket, your answers, or the repository.
 
