@@ -14,22 +14,20 @@ Checkpoint: `http://localhost:4200` shows your personal schedule, and `git statu
 
 ## 1. Compare the 2 runs
 
-Take the list from exercise 02b: the decisions your first run made alone. Let's ask the agent how each run settles them. Start a fresh session, and paste:
+Exercise 02b found the decisions your first run made alone. The agent can find them again from the `no-plan` branch, so you don't need to copy anything from 02b. Start a fresh session, and paste:
 
 ```text
-Compare this branch with the branch no-plan. Both implement the same ticket. For each decision in the following list, show how each branch settles it, with the file and line on both branches. Change no file.
-
-DECISION_LIST
+Compare this branch with the branch no-plan. Both implement the same ticket, starting from the tag schedule-start. First, list every decision the no-plan branch makes that the ticket leaves open, such as rules, storage, and where the UI shows things. Write each decision as a neutral question, such as "Which key does the storage use?". Then, for each question, show how each branch settles it, with the file and line on both branches. Change no file.
 ```
 
-Replace `DECISION_LIST` with your list from exercise 02b. Write each decision as a neutral question, such as "Which key does the storage use?", so the agent reports how each branch settles it instead of judging it. The agent reads the other branch with git commands: approve them, they change no file.
+The neutral questions make the agent report how each branch settles a decision instead of judging it. The agent reads the other branch with git commands: approve them, they change no file.
 
 > [!TIP]
 > Open 2 of the lines the agent cites, one on each branch. `git show no-plan:FILE` prints a file from `no-plan`. A citation can name a real line that says something else.
 
 Does the plan-first build settle each decision the way you answered in plan mode? A decision the plan never asked you about stays open.
 
-Checkpoint: each decision on your list from exercise 02b is marked: settled the way you answered, or still open.
+Checkpoint: each decision in the agent's list is marked: settled the way you answered, or still open.
 
 Great, you have a working personal schedule built from a reviewed plan, and you can name each decision the plan settled that the first run made without asking.
 
